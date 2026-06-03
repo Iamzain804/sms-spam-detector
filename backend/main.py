@@ -112,6 +112,12 @@ def predict_spam(request: MessageRequest):
     if not request.text.strip():
         raise HTTPException(status_code=400, detail="Text cannot be empty.")
     
+    if len(request.text.strip()) < 3:
+        raise HTTPException(status_code=400, detail="Message too short. Minimum 3 characters required.")
+    
+    if len(request.text.strip()) > 500:
+        raise HTTPException(status_code=400, detail="Message too long. Maximum 500 characters allowed.")
+    
     if model is None or vectorizer is None:
         raise HTTPException(status_code=500, detail="Classifier models are not initialized.")
         
