@@ -74,6 +74,14 @@ def load_models():
         print(f"Error loading pickle files: {e}")
         raise RuntimeError(f"Could not load ML assets: {e}")
 
+@app.get("/health")
+def health_check():
+    return {
+        "status": "healthy",
+        "model_loaded": model is not None,
+        "vectorizer_loaded": vectorizer is not None
+    }
+
 @app.get("/")
 def root():
     return {
